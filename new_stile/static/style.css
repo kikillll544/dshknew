@@ -1,0 +1,145 @@
+@import url('https://fonts.googleapis.com/css2?family=VT323&display=swap');
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    background-color: #050505;
+    color: #d13030;
+    font-family: 'VT323', monospace;
+    font-size: 18px;
+    line-height: 1.4;
+    padding: 10px;
+}
+
+.top-bar {
+    display: flex;
+    justify-content: space-between;
+    border: 1px solid #d13030;
+    padding: 5px 10px;
+    margin-bottom: 5px;
+    font-size: 16px;
+}
+
+.banner {
+    border: 1px solid #d13030;
+    padding: 40px 20px;
+    text-align: center;
+    /* Картинка на фон */
+    background-image: url('/static/banner.jpg');
+    background-size: cover;         /* Картинка заполняет весь блок */
+    background-position: center;    /* Центрируем картинку */
+    background-repeat: no-repeat;
+    /* Затемнение поверх картинки, чтобы текст читался */
+    background-color: #0a0000;
+    position: relative;
+    margin-bottom: 5px;
+    min-height: 250px;              /* Минимальная высота баннера */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Слой затемнения */
+.banner::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(5, 5, 5, 0.65); /* Чем больше число, тем темнее */
+}
+
+/* Текст должен быть поверх затемнения */
+.banner h1, .banner-sub {
+    position: relative;
+    z-index: 1;
+}
+
+.banner-sub {
+    color: #888;
+    font-size: 18px;
+    margin-top: 10px;
+}
+
+@keyframes glitch {
+    0%, 100% { text-shadow: 0 0 10px #d13030, 0 0 20px #700; }
+    50% { text-shadow: 2px 0 #f00, -2px 0 #600, 0 0 30px #d13030; }
+}
+
+/* Теперь сетка из двух колонок: контент и правая панель */
+.layout {
+    display: grid;
+    grid-template-columns: 1fr 200px;
+    gap: 5px;
+}
+
+.content, .sidebar-right {
+    border: 1px solid #d13030;
+    padding: 10px;
+}
+
+.box {
+    margin-bottom: 15px;
+}
+
+.box h3 {
+    color: #d13030;
+    border-bottom: 1px solid #d13030;
+    padding-bottom: 5px;
+    margin-bottom: 10px;
+    font-size: 20px;
+}
+
+.sidebar-right a {
+    color: #a00;
+    text-decoration: none;
+    display: block;
+    margin-bottom: 5px;
+    font-size: 16px;
+}
+
+.sidebar-right a:hover {
+    color: #fff;
+    background: #300;
+}
+
+.about {
+    display: flex;
+    gap: 15px;
+    align-items: flex-start;
+}
+
+.about img {
+    width: 200px;
+    border: 1px solid #d13030;
+}
+
+.about-text p {
+    margin-bottom: 5px;
+    font-size: 16px;
+    color: #ccc;
+}
+
+.footer {
+    border: 1px solid #d13030;
+    display: flex;
+    justify-content: space-between;
+    padding: 10px;
+    margin-top: 5px;
+    font-size: 14px;
+}
+
+.warning {
+    color: #888;
+}
+
+@media (max-width: 768px) {
+    .layout {
+        grid-template-columns: 1fr;
+    }
+    .banner h1 {
+        font-size: 40px;
+    }
+    .about {
+        flex-direction: column;
+    }
+}
